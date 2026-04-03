@@ -1,0 +1,156 @@
+<view class="login-page">
+  <!-- Logo area -->
+  <view class="logo-area">
+    <view class="logo-icon">
+      <text class="logo-text-icon">食安</text>
+    </view>
+    <text class="logo-title">校园食安追溯系统</text>
+    <text class="logo-subtitle">Campus Food Safety Traceability</text>
+  </view>
+
+  <!-- Login Form -->
+  <view class="form-card" wx:if="{{isLogin}}">
+    <view class="form-title">账号登录</view>
+
+    <view class="input-group">
+      <view class="input-icon">
+        <text class="iconfont">U</text>
+      </view>
+      <input
+        class="input-field"
+        placeholder="请输入用户名"
+        placeholder-class="input-placeholder"
+        value="{{loginForm.username}}"
+        bindinput="onLoginUsernameInput"
+      />
+    </view>
+
+    <view class="input-group">
+      <view class="input-icon">
+        <text class="iconfont">P</text>
+      </view>
+      <input
+        class="input-field"
+        placeholder="请输入密码"
+        placeholder-class="input-placeholder"
+        password="{{true}}"
+        value="{{loginForm.password}}"
+        bindinput="onLoginPasswordInput"
+      />
+    </view>
+
+    <view class="role-picker-wrap">
+      <text class="role-label">登录角色</text>
+      <picker
+        mode="selector"
+        range="{{loginRoleOptions}}"
+        value="{{loginRoleIndex}}"
+        bindchange="onLoginRoleChange"
+      >
+        <view class="role-picker-btn">
+          <text class="role-picker-text">{{loginRoleOptions[loginRoleIndex]}}</text>
+          <view class="picker-arrow"></view>
+        </view>
+      </picker>
+    </view>
+
+    <button
+      class="btn btn-primary btn-block login-btn"
+      bindtap="handleLogin"
+      loading="{{loading}}"
+      disabled="{{loading}}"
+    >登 录</button>
+
+    <view class="switch-link" bindtap="switchToRegister">
+      <text class="switch-text">没有账号？注册</text>
+    </view>
+  </view>
+
+  <!-- Register Form -->
+  <view class="form-card" wx:else>
+    <view class="form-title">账号注册</view>
+
+    <view class="input-group">
+      <view class="input-icon">
+        <text class="iconfont">U</text>
+      </view>
+      <input
+        class="input-field"
+        placeholder="请输入用户名"
+        placeholder-class="input-placeholder"
+        value="{{registerForm.username}}"
+        bindinput="onRegUsernameInput"
+      />
+    </view>
+
+    <view class="input-group">
+      <view class="input-icon">
+        <text class="iconfont">P</text>
+      </view>
+      <input
+        class="input-field"
+        placeholder="请输入密码（至少6位）"
+        placeholder-class="input-placeholder"
+        password="{{true}}"
+        value="{{registerForm.password}}"
+        bindinput="onRegPasswordInput"
+      />
+    </view>
+
+    <view class="input-group">
+      <view class="input-icon">
+        <text class="iconfont">N</text>
+      </view>
+      <input
+        class="input-field"
+        placeholder="请输入真实姓名"
+        placeholder-class="input-placeholder"
+        value="{{registerForm.realName}}"
+        bindinput="onRegRealNameInput"
+      />
+    </view>
+
+    <view class="input-group">
+      <view class="input-icon">
+        <text class="iconfont">T</text>
+      </view>
+      <input
+        class="input-field"
+        placeholder="请输入手机号"
+        placeholder-class="input-placeholder"
+        type="number"
+        maxlength="11"
+        value="{{registerForm.phone}}"
+        bindinput="onRegPhoneInput"
+      />
+    </view>
+
+    <view class="role-picker-wrap">
+      <text class="role-label">选择角色</text>
+      <picker
+        mode="selector"
+        range="{{roleOptions}}"
+        value="{{selectedRoleIndex}}"
+        bindchange="onRegRoleChange"
+      >
+        <view class="role-picker-btn">
+          <text class="role-picker-text {{selectedRoleIndex < 0 ? 'input-placeholder' : ''}}">
+            {{selectedRoleIndex >= 0 ? roleOptions[selectedRoleIndex] : '请选择角色'}}
+          </text>
+          <view class="picker-arrow"></view>
+        </view>
+      </picker>
+    </view>
+
+    <button
+      class="btn btn-primary btn-block login-btn"
+      bindtap="handleRegister"
+      loading="{{loading}}"
+      disabled="{{loading}}"
+    >注 册</button>
+
+    <view class="switch-link" bindtap="switchToLogin">
+      <text class="switch-text">已有账号？去登录</text>
+    </view>
+  </view>
+</view>

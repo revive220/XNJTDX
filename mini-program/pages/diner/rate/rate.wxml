@@ -1,0 +1,41 @@
+<view class="container">
+  <view class="card">
+    <view class="form-group">
+      <text class="form-label form-label-required">选择食堂</text>
+      <picker mode="selector" range="{{canteenList}}" range-key="canteenName" value="{{canteenIndex >= 0 ? canteenIndex : 0}}" bindchange="onCanteenChange">
+        <view class="picker-box">
+          <text wx:if="{{canteenIndex >= 0}}">{{canteenList[canteenIndex].canteenName}}</text>
+          <text wx:else class="placeholder">请选择食堂</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label form-label-required">评分</text>
+      <view class="star-row">
+        <text
+          class="star-item {{score >= item ? 'star-item-active' : ''}}"
+          wx:for="{{scoreOptions}}"
+          wx:key="*this"
+          data-score="{{item}}"
+          bindtap="setScore"
+        >★</text>
+      </view>
+      <text class="score-text" wx:if="{{score > 0}}">当前评分：{{score}} 分</text>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">评价内容</text>
+      <textarea
+        class="comment-box"
+        placeholder="可以填写就餐体验、卫生情况、服务态度等"
+        maxlength="200"
+        value="{{content}}"
+        bindinput="onContentInput"
+      />
+      <text class="count-text">{{content.length || 0}}/200</text>
+    </view>
+  </view>
+
+  <button class="submit-btn" bindtap="submitRating" loading="{{submitting}}" disabled="{{submitting}}">提交评分</button>
+</view>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.food.mapper.SampleRecordMapper">
+
+    <select id="countByDate" resultType="java.util.Map">
+        SELECT DATE_FORMAT(sample_date, '%Y-%m-%d') as date, COUNT(*) as count
+        FROM sample_record
+        <where>
+            <if test="startDate != null and startDate != ''">
+                sample_date >= #{startDate}
+            </if>
+        </where>
+        GROUP BY DATE_FORMAT(sample_date, '%Y-%m-%d')
+        ORDER BY date
+    </select>
+
+    <select id="countByCategory" resultType="java.util.Map">
+        SELECT d.category, COUNT(*) as count
+        FROM sample_record sr
+        LEFT JOIN dish d ON sr.dish_id = d.id
+        <where>
+            <if test="startDate != null and startDate != ''">
+                sr.sample_date >= #{startDate}
+            </if>
+        </where>
+        GROUP BY d.category
+    </select>
+
+    <select id="countByWindow" resultType="java.util.Map">
+        SELECT cw.name as windowName, COUNT(*) as count
+        FROM sample_record sr
+        LEFT JOIN canteen_window cw ON sr.window_id = cw.id
+        <where>
+            <if test="startDate != null and startDate != ''">
+                sr.sample_date >= #{startDate}
+            </if>
+        </where>
+        GROUP BY sr.window_id, cw.name
+    </select>
+
+</mapper>

@@ -1,0 +1,70 @@
+<view class="container">
+  <view class="tab-bar">
+    <scroll-view scroll-x class="tab-scroll">
+      <view class="tab-item {{activeTab === item.key ? 'tab-active' : ''}}" 
+            wx:for="{{tabs}}" wx:key="key" 
+            bindtap="onTabChange" data-key="{{item.key}}">
+        <text class="tab-icon">{{item.icon}}</text>
+        <text class="tab-name">{{item.name}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="filter-bar">
+    <picker mode="selector" range="{{windows}}" range-key="name" value="{{selectedWindowIndex}}" bindchange="onWindowFilter">
+      <view class="filter-picker">
+        <text wx:if="{{selectedWindowIndex >= 0}}">{{windows[selectedWindowIndex].name}}</text>
+        <text wx:else>全部窗口</text>
+        <text class="picker-arrow">▼</text>
+      </view>
+    </picker>
+  </view>
+
+  <view class="loading-wrap" wx:if="{{loading}}">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <view class="empty-state" wx:if="{{!loading && (!publicityData[activeTab] || publicityData[activeTab].length === 0)}}">
+    <text class="empty-icon">📭</text>
+    <text class="empty-text">暂无{{activeTabName}}信息</text>
+  </view>
+
+  <view class="publicity-list" wx:if="{{!loading && publicityData[activeTab] && publicityData[activeTab].length > 0}}">
+    <view class="publicity-card" wx:for="{{publicityData[activeTab]}}" wx:key="id">
+      <view class="card-header">
+        <text class="card-title">{{item.title}}</text>
+        <view class="card-status {{item.status === 1 ? 'status-valid' : 'status-invalid'}}">
+          {{item.status === 1 ? '有效' : '已过期'}}
+        </view>
+      </view>
+      
+      <view class="card-info" wx:if="{{item.validDateStr}}">
+        <text class="info-label">有效期：</text>
+        <text class="info-value">{{item.validDateStr}}</text>
+      </view>
+
+      <view class="card-info" wx:if="{{item.windowName}}">
+        <text class="info-label">关联窗口：</text>
+        <text class="info-value">{{item.windowName}}</text>
+      </view>
+
+      <view class="card-content" wx:if="{{item.content}}">
+        <text>{{item.content}}</text>
+      </view>
+
+      <view class="card-images" wx:if="{{item.fileList && item.fileList.length > 0}}">
+        <view class="images-label">附件图片（点击查看大图）</view>
+        <view class="images-grid">
+          <image class="preview-image" 
+                 wx:for="{{item.fileList}}" wx:key="*this" wx:for-item="file"
+                 src="{{file}}" mode="aspectFill"
+                 bindtap="previewImage" data-url="{{file}}" data-urls="{{item.fileList}}" />
+        </view>
+      </view>
+
+      <view class="card-footer">
+        <text class="footer-time">发布时间：{{item.createTimeStr}}</text>
+      </view>
+    </view>
+  </view>
+</view>

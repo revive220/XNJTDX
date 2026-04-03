@@ -1,0 +1,97 @@
+.container {
+  min-height: 100vh;
+  padding: 24rpx;
+  background: #f6f8fb;
+}
+
+.card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  box-shadow: 0 8rpx 24rpx rgba(15, 43, 77, 0.06);
+}
+
+.form-group {
+  margin-bottom: 28rpx;
+}
+
+.form-label {
+  display: block;
+  font-size: 28rpx;
+  color: #223042;
+  font-weight: 600;
+  margin-bottom: 16rpx;
+}
+
+.form-label-required::after {
+  content: ' *';
+  color: #e64646;
+}
+
+.picker-box {
+  min-height: 92rpx;
+  border-radius: 16rpx;
+  background: #f5f7fb;
+  padding: 0 24rpx;
+  display: flex;
+  align-items: center;
+  font-size: 28rpx;
+  color: #223042;
+}
+
+.placeholder {
+  color: #9aa5b5;
+}
+
+.star-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.star-item {
+  font-size: 64rpx;
+  color: #d7dce5;
+  line-height: 1;
+}
+
+.star-item-active {
+  color: #ff9f1a;
+}
+
+.score-text {
+  display: block;
+  margin-top: 14rpx;
+  font-size: 24rpx;
+  color: #667085;
+}
+
+.comment-box {
+  width: 100%;
+  min-height: 220rpx;
+  box-sizing: border-box;
+  border-radius: 16rpx;
+  background: #f5f7fb;
+  padding: 24rpx;
+  font-size: 28rpx;
+  color: #223042;
+}
+
+.count-text {
+  display: block;
+  margin-top: 12rpx;
+  text-align: right;
+  font-size: 22rpx;
+  color: #98a2b3;
+}
+
+.submit-btn {
+  margin-top: 28rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(135deg, #07c160, #18a058);
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: 600;
+}

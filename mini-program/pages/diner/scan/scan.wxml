@@ -1,0 +1,159 @@
+<view class="container">
+  <view class="scan-section">
+    <view class="scan-header">
+      <text class="scan-title">食品追溯查询</text>
+      <text class="scan-desc">扫描留样二维码或输入成品批次号查询追溯信息</text>
+    </view>
+
+    <view class="mode-section">
+      <view class="mode-card" bindtap="onScanCode">
+        <view class="mode-icon">📷</view>
+        <view class="mode-info">
+          <text class="mode-title">扫码查询</text>
+          <text class="mode-desc">扫描留样二维码</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="divider">
+      <view class="divider-line"></view>
+      <text class="divider-text">或</text>
+      <view class="divider-line"></view>
+    </view>
+
+    <view class="input-section">
+      <view class="input-label">手动输入</view>
+      <view class="input-row">
+        <input class="code-input" placeholder="留样编号或成品批次号" value="{{inputCode}}" bindinput="onInputChange" />
+      </view>
+      <button class="query-btn" bindtap="onSubmit" loading="{{loading}}">查询</button>
+    </view>
+  </view>
+
+  <view class="error-section" wx:if="{{errorMsg}}">
+    <view class="error-icon">!</view>
+    <text class="error-text">{{errorMsg}}</text>
+  </view>
+
+  <view class="trace-result" wx:if="{{traceData}}">
+    <view class="result-header">
+      <text class="result-title">追溯结果</text>
+      <text class="result-type" wx:if="{{traceData.matchedBy}}">{{typeLabels[traceData.matchedBy] || traceData.matchedBy}}</text>
+    </view>
+
+    <view class="section-card" wx:if="{{traceData.rawBatches && traceData.rawBatches.length > 0}}">
+      <view class="section-title">
+        <text class="section-icon">📦</text>
+        <text>原料来源</text>
+      </view>
+      <view class="batch-item" wx:for="{{traceData.rawBatches}}" wx:key="batchNo">
+        <view class="batch-header">
+          <text class="batch-name">{{item.name}}</text>
+          <text class="batch-no">{{item.batchNo}}</text>
+        </view>
+        <view class="batch-info">
+          <view class="info-row">
+            <text class="info-label">供应商：</text>
+            <text class="info-value">{{item.supplier || '-'}}</text>
+          </view>
+          <view class="info-row">
+            <text class="info-label">联系方式：</text>
+            <text class="info-value">{{item.supplierContact || '-'}}</text>
+          </view>
+          <view class="info-row">
+            <text class="info-label">入库时间：</text>
+            <text class="info-value">{{item.productionDateStr || '-'}}</text>
+          </view>
+          <view class="info-row">
+            <text class="info-label">有效期至：</text>
+            <text class="info-value">{{item.expiryDateStr || '-'}}</text>
+          </view>
+          <view class="info-row">
+            <text class="info-label">检验结果：</text>
+            <text class="info-value {{item.inspectionResult === '合格' ? 'text-green' : ''}}">{{item.inspectionResult || '-'}}</text>
+          </view>
+          <view class="info-row" wx:if="{{item.qualificationFilesList.length > 0}}">
+            <text class="info-label">资质文件：</text>
+            <view class="file-list">
+              <text class="file-link" wx:for="{{item.qualificationFilesList}}" wx:key="*this" wx:for-item="file" bindtap="previewImage" data-url="{{file}}" data-urls="{{item.qualificationFilesList}}">查看</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-card" wx:if="{{traceData.productions && traceData.productions.length > 0}}">
+      <view class="section-title">
+        <text class="section-icon">🍳</text>
+        <text>加工环节</text>
+      </view>
+      <view class="production-item" wx:for="{{traceData.productions}}" wx:key="id">
+        <view class="production-header">
+          <text class="production-dish">{{item.dishName}}</text>
+          <text class="production-batch">{{item.finishedBatchNo}}</text>
+        </view>
+        <view class="production-info">
+          <view class="info-row">
+            <text class="info-label">窗口：</text>
+            <text class="info-value">{{item.windowName || '-'}}</text>
+          </view>
+          <view class="info-row">
+            <text class="info-label">制作人：</text>
+            <text class="info-value">{{item.producerName || '-'}}</text>
+          </view>
+          <view class="info-row">
+            <text class="info-label">制作时间：</text>
+            <text class="info-value">{{item.productionTimeStr || '-'}}</text>
+          </view>
+          <view class="info-row">
+            <text class="info-label">成品数量：</text>
+            <text class="info-value">{{item.finishedQuantity}}{{item.unit || '份'}}</text>
+          </view>
+        </view>
+        <view class="ingredient-section" wx:if="{{item.ingredients && item.ingredients.length > 0}}">
+          <text class="ingredient-title">使用原料：</text>
+          <view class="ingredient-list">
+            <text class="ingredient-tag" wx:for="{{item.ingredients}}" wx:key="id" wx:for-item="ing">{{ing.ingredientName}} ({{ing.quantity}}{{ing.unit}})</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-card" wx:if="{{traceData.samples && traceData.samples.length > 0}}">
+      <view class="section-title">
+        <text class="section-icon">🧪</text>
+        <text>留样信息</text>
+      </view>
+      <view class="sample-item" wx:for="{{traceData.samples}}" wx:key="id">
+        <view class="sample-header">
+          <text class="sample-no">{{item.sampleNo}}</text>
+          <view class="status-badge {{item.statusClass}}">{{item.statusText}}</view>
+        </view>
+        <view class="sample-info">
+          <view class="info-row">
+            <text class="info-label">菜品：</text>
+            <text class="info-value">{{item.dishName || '-'}}</text>
+          </view>
+          <view class="info-row">
+            <text class="info-label">窗口：</text>
+            <text class="info-value">{{item.windowName || '-'}}</text>
+          </view>
+          <view class="info-row">
+            <text class="info-label">留样时间：</text>
+            <text class="info-value">{{item.sampleDateStr || '-'}}</text>
+          </view>
+          <view class="info-row">
+            <text class="info-label">留样重量：</text>
+            <text class="info-value">{{item.weight}}g</text>
+          </view>
+          <view class="info-row">
+            <text class="info-label">存储温度：</text>
+            <text class="info-value">{{item.temperature}}℃</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <button class="reset-btn" bindtap="onReset">重新查询</button>
+  </view>
+</view>

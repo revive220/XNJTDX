@@ -1,0 +1,65 @@
+<view class="timeout-page">
+  <view class="hero-card">
+    <text class="hero-title">留样超时处理</text>
+    <text class="hero-desc">集中查看即将超时和已经超时待销毁的留样记录。</text>
+  </view>
+
+  <view class="summary-row">
+    <view class="summary-card orange">
+      <text class="summary-label">即将超时</text>
+      <text class="summary-value">{{expiringCount}}</text>
+    </view>
+    <view class="summary-card red">
+      <text class="summary-label">待销毁</text>
+      <text class="summary-value">{{overdueCount}}</text>
+    </view>
+  </view>
+
+  <view class="tab-row">
+    <view class="tab-item {{activeTab === 'overdue' ? 'active' : ''}}" data-key="overdue" bindtap="switchTab">超时待销毁</view>
+    <view class="tab-item {{activeTab === 'expiring' ? 'active' : ''}}" data-key="expiring" bindtap="switchTab">即将超时</view>
+  </view>
+
+  <view class="loading-block" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <view class="list-wrap" wx:elif="{{activeTab === 'overdue'}}">
+    <view class="empty-block" wx:if="{{overdueRecords.length === 0}}">
+      <text class="empty-tip">暂无超时待销毁留样</text>
+    </view>
+    <view class="record-card overdue" wx:for="{{overdueRecords}}" wx:key="id">
+      <view class="record-head">
+        <text class="record-name">{{item.dishName || '未知菜品'}}</text>
+        <text class="record-status {{item.statusClass}}">{{item.statusText}}</text>
+      </view>
+      <view class="record-line">留样编号：{{item.sampleNo}}</view>
+      <view class="record-line">成品批次：{{item.finishedBatchNo || '未绑定'}}</view>
+      <view class="record-line">到期时间：{{item.expireTimeText}}</view>
+      <view class="record-tip overdue-tip">{{item.timeTip}}</view>
+      <view class="btn-row">
+        <button class="btn secondary" data-sampleno="{{item.sampleNo}}" bindtap="goDetail">查看</button>
+        <button class="btn primary" data-sampleno="{{item.sampleNo}}" bindtap="goDestroy">去销毁</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="list-wrap" wx:elif="{{activeTab === 'expiring'}}">
+    <view class="empty-block" wx:if="{{expiringRecords.length === 0}}">
+      <text class="empty-tip">暂无即将超时留样</text>
+    </view>
+    <view class="record-card expiring" wx:for="{{expiringRecords}}" wx:key="id">
+      <view class="record-head">
+        <text class="record-name">{{item.dishName || '未知菜品'}}</text>
+        <text class="record-status {{item.statusClass}}">{{item.statusText}}</text>
+      </view>
+      <view class="record-line">留样编号：{{item.sampleNo}}</view>
+      <view class="record-line">成品批次：{{item.finishedBatchNo || '未绑定'}}</view>
+      <view class="record-line">到期时间：{{item.expireTimeText}}</view>
+      <view class="record-tip">{{item.timeTip}}</view>
+      <view class="btn-row">
+        <button class="btn secondary" data-sampleno="{{item.sampleNo}}" bindtap="goDetail">查看</button>
+      </view>
+    </view>
+  </view>
+</view>

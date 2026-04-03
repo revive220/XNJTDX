@@ -1,0 +1,167 @@
+.timeout-page {
+  min-height: 100vh;
+  padding: 24rpx;
+  background: #f5f7fb;
+  box-sizing: border-box;
+}
+
+.hero-card {
+  padding: 28rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(135deg, #0f9d58, #17b26a);
+  color: #fff;
+}
+
+.hero-title {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.hero-desc {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  opacity: 0.92;
+  line-height: 1.6;
+}
+
+.summary-row {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 24rpx;
+}
+
+.summary-card {
+  flex: 1;
+  padding: 24rpx;
+  border-radius: 22rpx;
+  color: #fff;
+}
+
+.summary-card.orange {
+  background: linear-gradient(135deg, #ff9f1a, #ffb347);
+}
+
+.summary-card.red {
+  background: linear-gradient(135deg, #ef4444, #f87171);
+}
+
+.summary-label {
+  display: block;
+  font-size: 24rpx;
+}
+
+.summary-value {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 52rpx;
+  font-weight: 700;
+}
+
+.tab-row {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 24rpx;
+}
+
+.tab-item {
+  flex: 1;
+  padding: 20rpx 0;
+  border-radius: 20rpx;
+  background: #fff;
+  text-align: center;
+  color: #4b5563;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.tab-item.active {
+  background: #111827;
+  color: #fff;
+}
+
+.loading-block,
+.empty-block {
+  margin-top: 24rpx;
+  padding: 40rpx 0;
+  border-radius: 24rpx;
+  background: #fff;
+  text-align: center;
+  color: #6b7280;
+}
+
+.list-wrap {
+  margin-top: 24rpx;
+}
+
+.record-card {
+  margin-bottom: 20rpx;
+  padding: 24rpx;
+  border-radius: 24rpx;
+  background: #fff;
+  box-shadow: 0 10rpx 30rpx rgba(15, 23, 42, 0.06);
+}
+
+.record-card.overdue {
+  border-left: 10rpx solid #ef4444;
+}
+
+.record-card.expiring {
+  border-left: 10rpx solid #f59e0b;
+}
+
+.record-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.record-name {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #111827;
+}
+
+.record-status {
+  font-size: 22rpx;
+}
+
+.record-line {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #4b5563;
+}
+
+.record-tip {
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #f59e0b;
+}
+
+.overdue-tip {
+  color: #ef4444;
+}
+
+.btn-row {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 20rpx;
+}
+
+.btn {
+  flex: 1;
+  border-radius: 18rpx;
+  font-size: 26rpx;
+}
+
+.btn.primary {
+  background: #07c160;
+  color: #fff;
+}
+
+.btn.secondary {
+  background: #eef2ff;
+  color: #3730a3;
+}

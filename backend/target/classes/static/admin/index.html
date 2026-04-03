@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>校园食品安全监控 - 管理后台</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <!-- Login Overlay -->
+    <div id="loginOverlay" class="login-overlay hidden">
+        <div class="login-box">
+            <h2>校园食品安全监控</h2>
+            <p class="login-subtitle">管理后台登录</p>
+            <div class="form-group">
+                <label>用户名</label>
+                <input type="text" id="loginUsername" class="form-input" placeholder="请输入用户名" autocomplete="username">
+            </div>
+            <div class="form-group">
+                <label>密码</label>
+                <input type="password" id="loginPassword" class="form-input" placeholder="请输入密码" autocomplete="current-password">
+            </div>
+            <button id="loginBtn" class="btn btn-primary" onclick="App.login()">登 录</button>
+            <div id="loginError" class="login-error"></div>
+        </div>
+    </div>
+
+    <!-- App Container -->
+    <div id="appContainer" class="app-container hidden">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">食品安全监控后台</div>
+            <nav class="sidebar-nav" id="sidebarNav">
+                <div class="nav-item active" data-route="dashboard">
+                    <span class="nav-icon">&#9632;</span>
+                    <span>首页概览</span>
+                </div>
+                <div class="nav-item" data-route="users">
+                    <span class="nav-icon">&#9787;</span>
+                    <span>用户管理</span>
+                </div>
+                <div class="nav-item" data-route="dishes">
+                    <span class="nav-icon">&#9733;</span>
+                    <span>菜品管理</span>
+                </div>
+                <div class="nav-item" data-route="productions">
+                    <span class="nav-icon">&#127859;</span>
+                    <span>制作记录</span>
+                </div>
+                <div class="nav-item" data-route="boms">
+                    <span class="nav-icon">&#129367;</span>
+                    <span>BOM管理</span>
+                </div>
+                <div class="nav-item" data-route="alerts">
+                    <span class="nav-icon">&#9888;</span>
+                    <span>主动预警</span>
+                </div>
+                <div class="nav-item" data-route="traceability">
+                    <span class="nav-icon">&#128270;</span>
+                    <span>追溯查询</span>
+                </div>
+                <div class="nav-item" data-route="windows">
+                    <span class="nav-icon">&#9960;</span>
+                    <span>窗口管理</span>
+                </div>
+                <div class="nav-item" data-route="samples">
+                    <span class="nav-icon">&#9874;</span>
+                    <span>留样记录</span>
+                </div>
+                <div class="nav-item" data-route="rules">
+                    <span class="nav-icon">&#9881;</span>
+                    <span>留样规则</span>
+                </div>
+                <div class="nav-item" data-route="feedbacks">
+                    <span class="nav-icon">&#9993;</span>
+                    <span>反馈管理</span>
+                </div>
+                <div class="nav-item" data-route="logs">
+                    <span class="nav-icon">&#9776;</span>
+                    <span>操作日志</span>
+                </div>
+                <div class="nav-item" data-route="articles">
+                    <span class="nav-icon">&#9998;</span>
+                    <span>食安知识</span>
+                </div>
+                <div class="nav-item" data-route="mealtimes">
+                    <span class="nav-icon">&#9200;</span>
+                    <span>餐次管理</span>
+                </div>
+                <div class="nav-item" data-route="batches">
+                    <span class="nav-icon">&#9830;</span>
+                    <span>批次管理</span>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-toggle" onclick="App.toggleSidebar()">&#9776;</button>
+                <span id="pageTitle">首页概览</span>
+            </div>
+            <div class="header-right">
+                <span class="header-user" id="headerUser">管理员</span>
+                <button class="btn-logout" onclick="App.logout()">退出登录</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content" id="mainContent">
+            <!-- Dynamic content rendered here -->
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script charset="UTF-8" src="js/admin.js?v=20260402_1"></script>
+    <script charset="UTF-8" src="js/admin-extensions.js?v=20260402_1"></script>
+    <script charset="UTF-8" src="js/admin-recovery.js?v=20260402_1"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<view class="container">
+  <!-- Search Bar -->
+  <view class="search-bar">
+    <view class="search-input-wrap">
+      <text class="search-icon-text">S</text>
+      <input class="search-input" placeholder="搜索菜品名称/留样编号" value="{{keyword}}" bindinput="onSearchInput" bindconfirm="onSearch" confirm-type="search" />
+    </view>
+    <view class="scan-btn" bindtap="scanCode">
+      <text class="scan-text">扫码</text>
+    </view>
+    <view class="filter-btn" bindtap="toggleFilter">
+      <text class="filter-text">筛选</text>
+    </view>
+  </view>
+
+  <!-- Filter Section -->
+  <view class="filter-section" wx:if="{{showFilter}}">
+    <view class="filter-row">
+      <view class="filter-item">
+        <text class="filter-label">日期</text>
+        <picker mode="date" value="{{filterDate}}" bindchange="onDateChange">
+          <view class="filter-value">{{filterDate || '选择日期'}}</view>
+        </picker>
+        <text class="filter-clear" wx:if="{{filterDate}}" bindtap="clearDate">清除</text>
+      </view>
+    </view>
+    <view class="filter-row">
+      <view class="filter-item">
+        <text class="filter-label">窗口</text>
+        <picker mode="selector" range="{{windowList}}" range-key="name" value="{{windowIndex >= 0 ? windowIndex : 0}}" bindchange="onWindowChange">
+          <view class="filter-value">{{windowIndex > 0 ? windowList[windowIndex].name : '全部窗口'}}</view>
+        </picker>
+      </view>
+      <view class="filter-item">
+        <text class="filter-label">状态</text>
+        <picker mode="selector" range="{{statusList}}" range-key="label" value="{{statusIndex}}" bindchange="onStatusChange">
+          <view class="filter-value">{{statusList[statusIndex].label}}</view>
+        </picker>
+      </view>
+    </view>
+  </view>
+
+  <!-- Results List -->
+  <view class="list-section">
+    <view class="list-empty" wx:if="{{sampleList.length === 0 && !loading}}">
+      <text class="empty-text">暂无留样记录</text>
+    </view>
+    <view class="sample-card" wx:for="{{sampleList}}" wx:key="id" bindtap="onItemTap" data-index="{{index}}">
+      <view class="card-header">
+        <text class="dish-name">{{item.dishName}}</text>
+        <text class="status-badge {{item.statusClass}}">{{item.statusText}}</text>
+      </view>
+      <view class="card-body">
+        <view class="card-info">
+          <text class="info-label">留样编号：</text>
+          <text class="info-value">{{item.sampleNo}}</text>
+        </view>
+        <view class="card-info">
+          <text class="info-label">留样时间：</text>
+          <text class="info-value">{{item.dateText}}</text>
+        </view>
+        <view class="card-info">
+          <text class="info-label">重量：</text>
+          <text class="info-value">{{item.weight}}g</text>
+        </view>
+      </view>
+    </view>
+    <view class="loading-more" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+    <view class="no-more" wx:if="{{!hasMore && sampleList.length > 0}}">
+      <text>没有更多数据了</text>
+    </view>
+  </view>
+
+  <!-- Detail Modal -->
+  <view class="modal-mask" wx:if="{{showDetail}}" bindtap="closeDetail">
+    <view class="modal-content" catchtap="preventBubble">
+      <view class="modal-header">
+        <text class="modal-title">留样详情</text>
+        <text class="modal-close" bindtap="closeDetail">×</text>
+      </view>
+      <scroll-view scroll-y class="modal-body" wx:if="{{detailItem}}">
+        <view class="detail-row">
+          <text class="detail-label">菜品名称</text>
+          <text class="detail-value">{{detailItem.dishName}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">留样编号</text>
+          <text class="detail-value">{{detailItem.sampleNo}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">窗口</text>
+          <text class="detail-value">{{detailItem.windowName}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">餐次</text>
+          <text class="detail-value">{{detailItem.mealTimeName}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">重量</text>
+          <text class="detail-value">{{detailItem.weight}}g</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">温度</text>
+          <text class="detail-value">{{detailItem.temperature}}°C</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">状态</text>
+          <text class="detail-value {{detailItem.statusClass}}">{{detailItem.statusText}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">留样时间</text>
+          <text class="detail-value">{{detailItem.dateText}}</text>
+        </view>
+        <view class="detail-row" wx:if="{{detailItem.remark}}">
+          <text class="detail-label">备注</text>
+          <text class="detail-value">{{detailItem.remark}}</text>
+        </view>
+        <view class="detail-row" wx:if="{{detailItem.imageUrl}}">
+          <text class="detail-label">照片</text>
+          <image class="detail-photo" src="{{detailItem.imageUrl}}" mode="aspectFill" bindtap="previewImage" data-url="{{detailItem.imageUrl}}"></image>
+        </view>
+        <view class="detail-qr" wx:if="{{detailItem.qrCode}}">
+          <text class="detail-label">二维码</text>
+          <image class="qr-image" src="{{detailItem.qrCode}}" mode="aspectFit"></image>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

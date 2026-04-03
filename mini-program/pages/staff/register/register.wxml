@@ -1,0 +1,198 @@
+<view class="page-shell">
+  <view class="hero-card">
+    <view class="hero-copy">
+      <text class="hero-eyebrow">留样登记</text>
+      <text class="hero-title">按规则完成登记</text>
+      <text class="hero-desc">系统会校验重量、温度、围栏位置，并强制绑定制作记录与成品批次号。</text>
+    </view>
+    <view class="hero-badge">
+      <text>{{currentStep}} / {{totalSteps}}</text>
+    </view>
+  </view>
+
+  <view class="rule-card" wx:if="{{defaultRule}}">
+    <view class="rule-head">
+      <text class="rule-title">{{defaultRule.ruleName || '默认留样规则'}}</text>
+      <text class="rule-tag">当前生效</text>
+    </view>
+    <view class="rule-grid">
+      <view class="rule-item">
+        <text class="rule-label">最小重量</text>
+        <text class="rule-value">{{defaultRule.minWeight}} g</text>
+      </view>
+      <view class="rule-item">
+        <text class="rule-label">温度范围</text>
+        <text class="rule-value">{{defaultRule.temperatureMin}} ~ {{defaultRule.temperatureMax}} ℃</text>
+      </view>
+      <view class="rule-item">
+        <text class="rule-label">保存时长</text>
+        <text class="rule-value">{{defaultRule.keepHours}} 小时</text>
+      </view>
+      <view class="rule-item">
+        <text class="rule-label">围栏半径</text>
+        <text class="rule-value">{{defaultRule.fenceRadius}} 米</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="success-panel" wx:if="{{submitSuccess}}">
+    <view class="success-icon">✓</view>
+    <text class="success-title">留样登记成功</text>
+    <text class="success-subtitle">二维码已生成，可用于后续查询和销毁流程。</text>
+    <image wx:if="{{qrCode}}" class="qr-image" src="{{qrCode}}" mode="aspectFit"></image>
+    <button class="btn btn-primary" bindtap="resetForm">继续登记</button>
+  </view>
+
+  <view wx:if="{{!submitSuccess}}">
+    <view class="stepper">
+      <view class="step-node {{currentStep >= 1 ? 'active' : ''}}">
+        <view class="step-dot">1</view>
+        <text class="step-text">基础信息</text>
+      </view>
+      <view class="step-line {{currentStep >= 2 ? 'active' : ''}}"></view>
+      <view class="step-node {{currentStep >= 2 ? 'active' : ''}}">
+        <view class="step-dot">2</view>
+        <text class="step-text">规则校验</text>
+      </view>
+      <view class="step-line {{currentStep >= 3 ? 'active' : ''}}"></view>
+      <view class="step-node {{currentStep >= 3 ? 'active' : ''}}">
+        <view class="step-dot">3</view>
+        <text class="step-text">确认提交</text>
+      </view>
+    </view>
+
+    <view class="sheet-card" wx:if="{{currentStep === 1}}">
+      <view class="field-block">
+        <text class="field-label">选择窗口</text>
+        <picker mode="selector" range="{{windowList}}" range-key="name" value="{{windowIndex}}" bindchange="onWindowChange">
+          <view class="picker-value {{windowIndex >= 0 ? '' : 'placeholder'}}">
+            {{windowIndex >= 0 ? windowList[windowIndex].name : '请选择窗口'}}
+          </view>
+        </picker>
+      </view>
+
+      <view class="field-block">
+        <text class="field-label">选择餐次</text>
+        <picker mode="selector" range="{{mealTimeList}}" range-key="name" value="{{mealTimeIndex}}" bindchange="onMealTimeChange">
+          <view class="picker-value {{mealTimeIndex >= 0 ? '' : 'placeholder'}}">
+            {{mealTimeIndex >= 0 ? mealTimeList[mealTimeIndex].name : '请选择餐次'}}
+          </view>
+        </picker>
+      </view>
+
+      <view class="field-block">
+        <text class="field-label">选择菜品</text>
+        <picker mode="selector" range="{{dishList}}" range-key="name" value="{{dishIndex}}" bindchange="onDishChange" disabled="{{dishList.length === 0}}">
+          <view class="picker-value {{dishIndex >= 0 ? '' : 'placeholder'}}">
+            {{dishIndex >= 0 ? dishList[dishIndex].name : (dishList.length === 0 ? '请先选择窗口' : '请选择菜品')}}
+          </view>
+        </picker>
+      </view>
+
+      <view class="field-block">
+        <text class="field-label">选择制作记录</text>
+        <picker mode="selector" range="{{productionList}}" range-key="finishedBatchNo" value="{{productionIndex}}" bindchange="onProductionChange" disabled="{{productionList.length === 0}}">
+          <view class="picker-value {{productionIndex >= 0 ? '' : 'placeholder'}}">
+            {{productionIndex >= 0 ? (productionList[productionIndex].finishedBatchNo + ' / ' + productionList[productionIndex].producerName) : (productionList.length === 0 ? '当前菜品暂无制作记录' : '请选择制作记录')}}
+          </view>
+        </picker>
+      </view>
+
+      <button class="btn btn-primary" bindtap="nextStep">下一步</button>
+    </view>
+
+    <view class="sheet-card" wx:if="{{currentStep === 2}}">
+      <view class="field-block">
+        <text class="field-label">留样重量 (g)</text>
+        <input class="field-input" type="digit" placeholder="请输入重量，如 150" value="{{weight}}" bindinput="onWeightInput" />
+      </view>
+
+      <view class="field-block">
+        <text class="field-label">留样温度 (℃)</text>
+        <input class="field-input" type="digit" placeholder="请输入温度，如 4.5" value="{{temperature}}" bindinput="onTemperatureInput" />
+      </view>
+
+      <view class="field-block">
+        <text class="field-label">留样照片</text>
+        <view class="photo-wrap">
+          <view class="photo-preview" wx:if="{{photo}}" bindtap="previewPhoto">
+            <image class="photo-img" src="{{photo}}" mode="aspectFill"></image>
+            <view class="photo-remove" catchtap="removePhoto">×</view>
+          </view>
+          <view class="photo-add" wx:if="{{!photo}}" bindtap="choosePhoto">
+            <text class="photo-plus">+</text>
+            <text class="photo-text">上传照片</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="field-block">
+        <text class="field-label">备注</text>
+        <textarea class="field-textarea" placeholder="可填写特殊说明（选填）" value="{{remark}}" bindinput="onRemarkInput" maxlength="200"></textarea>
+      </view>
+
+      <view class="btn-row">
+        <button class="btn btn-secondary" bindtap="prevStep">上一步</button>
+        <button class="btn btn-primary" bindtap="nextStep">校验并继续</button>
+      </view>
+    </view>
+
+    <view class="sheet-card" wx:if="{{currentStep === 3}}">
+      <view class="summary-card">
+        <view class="summary-head">
+          <text class="summary-title">确认留样信息</text>
+          <text class="summary-tip">提交前会再次按规则校验</text>
+        </view>
+
+        <view class="summary-row">
+          <text class="summary-label">窗口</text>
+          <text class="summary-value">{{windowIndex >= 0 ? windowList[windowIndex].name : ''}}</text>
+        </view>
+        <view class="summary-row">
+          <text class="summary-label">餐次</text>
+          <text class="summary-value">{{mealTimeIndex >= 0 ? mealTimeList[mealTimeIndex].name : ''}}</text>
+        </view>
+        <view class="summary-row">
+          <text class="summary-label">菜品</text>
+          <text class="summary-value">{{dishIndex >= 0 ? dishList[dishIndex].name : ''}}</text>
+        </view>
+        <view class="summary-row">
+          <text class="summary-label">制作记录</text>
+          <text class="summary-value">{{productionIndex >= 0 ? productionList[productionIndex].finishedBatchNo : ''}}</text>
+        </view>
+        <view class="summary-row">
+          <text class="summary-label">制作人员</text>
+          <text class="summary-value">{{productionIndex >= 0 ? productionList[productionIndex].producerName : ''}}</text>
+        </view>
+        <view class="summary-row">
+          <text class="summary-label">重量</text>
+          <text class="summary-value">{{weight}} g</text>
+        </view>
+        <view class="summary-row">
+          <text class="summary-label">温度</text>
+          <text class="summary-value">{{temperature}} ℃</text>
+        </view>
+        <view class="summary-row" wx:if="{{remark}}">
+          <text class="summary-label">备注</text>
+          <text class="summary-value">{{remark}}</text>
+        </view>
+        <view class="summary-row">
+          <text class="summary-label">照片</text>
+          <image class="summary-photo" src="{{photo}}" mode="aspectFill" bindtap="previewPhoto"></image>
+        </view>
+
+        <view class="location-card {{locationStatus}}">
+          <text class="location-title">定位校验</text>
+          <text class="location-main">{{locationText}}</text>
+          <text class="location-sub" wx:if="{{locationDistance}}">{{locationDistance}}</text>
+          <text class="location-retry" bindtap="getLocation">重新定位</text>
+        </view>
+      </view>
+
+      <view class="btn-row">
+        <button class="btn btn-secondary" bindtap="prevStep">上一步</button>
+        <button class="btn btn-primary" bindtap="submitSample" loading="{{submitting}}" disabled="{{submitting}}">提交登记</button>
+      </view>
+    </view>
+  </view>
+</view>

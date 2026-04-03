@@ -1,0 +1,97 @@
+<view class="container">
+  <view class="success-view" wx:if="{{destroySuccess}}">
+    <view class="success-icon">✓</view>
+    <text class="success-title">销毁成功</text>
+    <text class="success-desc">该留样已标记为已销毁</text>
+    <button class="btn-primary" bindtap="resetPage">继续操作</button>
+  </view>
+
+  <view wx:if="{{!destroySuccess}}">
+    <view class="search-section">
+      <view class="search-title">查找留样</view>
+      <view class="search-row">
+        <input class="search-input" placeholder="请输入留样编号" value="{{searchNo}}" bindinput="onSearchInput" bindconfirm="onSearch" confirm-type="search" />
+      </view>
+      <view class="search-btns">
+        <button class="btn-scan" bindtap="scanCode">扫码查找</button>
+        <button class="btn-search" bindtap="onSearch">搜索</button>
+      </view>
+    </view>
+
+    <view class="not-found" wx:if="{{notFound}}">
+      <text class="not-found-text">未找到该留样记录，请检查编号是否正确</text>
+    </view>
+
+    <view class="sample-section" wx:if="{{found && sample}}">
+      <view class="section-title">留样信息</view>
+      <view class="info-card">
+        <view class="info-row">
+          <text class="info-label">菜品名称</text>
+          <text class="info-value">{{sample.dishName}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">留样编号</text>
+          <text class="info-value">{{sample.sampleNo}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">成品批次</text>
+          <text class="info-value">{{sample.finishedBatchNo || '未绑定'}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">窗口</text>
+          <text class="info-value">{{sample.windowName}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">餐次</text>
+          <text class="info-value">{{sample.mealTimeName}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">重量</text>
+          <text class="info-value">{{sample.weight}}g</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">温度</text>
+          <text class="info-value">{{sample.temperature}}℃</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">状态</text>
+          <text class="info-value {{sample.statusClass}}">{{sample.statusText}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">留样时间</text>
+          <text class="info-value">{{sample.dateText}}</text>
+        </view>
+        <view class="info-row" wx:if="{{sample.photo}}">
+          <text class="info-label">照片</text>
+          <image class="info-photo" src="{{sample.photo}}" mode="aspectFill" bindtap="previewImage" data-url="{{sample.photo}}"></image>
+        </view>
+      </view>
+
+      <view class="status-tip" wx:if="{{!canDestroy}}">
+        <text class="status-tip-text">当前状态为“{{sample.statusText}}”，不可执行销毁操作</text>
+      </view>
+
+      <view class="destroy-form" wx:if="{{canDestroy}}">
+        <view class="section-title">销毁操作</view>
+        <view class="form-group">
+          <text class="form-label">拍照记录销毁</text>
+          <view class="photo-area">
+            <view class="photo-preview" wx:if="{{destroyPhoto}}" bindtap="previewImage" data-url="{{destroyPhoto}}">
+              <image class="photo-img" src="{{destroyPhoto}}" mode="aspectFill"></image>
+              <view class="photo-remove" catchtap="removeDestroyPhoto">×</view>
+            </view>
+            <view class="photo-add" wx:if="{{!destroyPhoto}}" bindtap="chooseDestroyPhoto">
+              <text class="photo-add-icon">+</text>
+              <text class="photo-add-text">拍照</text>
+            </view>
+          </view>
+        </view>
+        <view class="form-group">
+          <text class="form-label">备注</text>
+          <textarea class="form-textarea" placeholder="请输入销毁备注（选填）" value="{{remark}}" bindinput="onRemarkInput" maxlength="200"></textarea>
+        </view>
+        <button class="btn-destroy" bindtap="confirmDestroy" loading="{{submitting}}" disabled="{{submitting}}">确认销毁</button>
+      </view>
+    </view>
+  </view>
+</view>

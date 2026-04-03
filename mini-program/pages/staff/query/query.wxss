@@ -1,0 +1,310 @@
+.container {
+  min-height: 100vh;
+  background: #f5f5f5;
+}
+
+/* Search Bar */
+.search-bar {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 24rpx;
+  background: #fff;
+  gap: 16rpx;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.search-input-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background: #f5f5f5;
+  border-radius: 32rpx;
+  padding: 0 24rpx;
+  height: 68rpx;
+}
+
+.search-icon-text {
+  width: 32rpx;
+  height: 32rpx;
+  line-height: 32rpx;
+  text-align: center;
+  margin-right: 12rpx;
+  font-size: 28rpx;
+  color: #999;
+  font-weight: bold;
+}
+
+.search-input {
+  flex: 1;
+  font-size: 28rpx;
+  height: 68rpx;
+}
+
+.scan-btn {
+  background: #07c160;
+  color: #fff;
+  border-radius: 32rpx;
+  padding: 0 28rpx;
+  height: 68rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scan-text {
+  font-size: 26rpx;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.filter-btn {
+  background: #f0f0f0;
+  border-radius: 32rpx;
+  padding: 0 28rpx;
+  height: 68rpx;
+  display: flex;
+  align-items: center;
+}
+
+.filter-text {
+  font-size: 26rpx;
+  color: #666;
+  white-space: nowrap;
+}
+
+/* Filter */
+.filter-section {
+  background: #fff;
+  padding: 20rpx 24rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.filter-row {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 16rpx;
+}
+
+.filter-row:last-child {
+  margin-bottom: 0;
+}
+
+.filter-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.filter-label {
+  font-size: 26rpx;
+  color: #666;
+  flex-shrink: 0;
+}
+
+.filter-value {
+  flex: 1;
+  background: #f5f5f5;
+  border-radius: 8rpx;
+  padding: 12rpx 20rpx;
+  font-size: 26rpx;
+  color: #333;
+}
+
+.filter-clear {
+  font-size: 24rpx;
+  color: #07c160;
+  flex-shrink: 0;
+}
+
+/* List */
+.list-section {
+  padding: 20rpx 24rpx;
+}
+
+.list-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 0;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+.sample-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.dish-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status-badge {
+  font-size: 24rpx;
+  padding: 6rpx 20rpx;
+  border-radius: 20rpx;
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}
+
+.status-normal {
+  background: #e8f8ef;
+  color: #07c160;
+}
+
+.status-expired {
+  background: #fff3e0;
+  color: #ff9800;
+}
+
+.status-destroyed {
+  background: #f0f0f0;
+  color: #999;
+}
+
+.status-abnormal {
+  background: #ffebee;
+  color: #ee0a24;
+}
+
+.status-pending {
+  background: #e3f2fd;
+  color: #1976d2;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.card-info {
+  display: flex;
+  font-size: 26rpx;
+}
+
+.info-label {
+  color: #999;
+  flex-shrink: 0;
+}
+
+.info-value {
+  color: #666;
+  flex: 1;
+}
+
+.loading-more,
+.no-more {
+  text-align: center;
+  padding: 30rpx 0;
+  font-size: 26rpx;
+  color: #999;
+}
+
+/* Modal */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal-content {
+  width: 88%;
+  max-height: 80vh;
+  background: #fff;
+  border-radius: 20rpx;
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.modal-close {
+  font-size: 44rpx;
+  color: #999;
+  line-height: 1;
+  padding: 0 10rpx;
+}
+
+.modal-body {
+  padding: 30rpx;
+  max-height: 60vh;
+}
+
+.detail-row {
+  display: flex;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f8f8f8;
+}
+
+.detail-label {
+  width: 160rpx;
+  font-size: 28rpx;
+  color: #999;
+  flex-shrink: 0;
+}
+
+.detail-value {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.detail-photo {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 8rpx;
+}
+
+.detail-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx 0;
+}
+
+.qr-image {
+  width: 300rpx;
+  height: 300rpx;
+  margin-top: 16rpx;
+}

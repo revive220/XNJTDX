@@ -1,0 +1,135 @@
+<view class="container">
+  <!-- Loading -->
+  <view class="loading-wrap" wx:if="{{loading}}">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- Empty State -->
+  <view class="empty-state" wx:if="{{!loading && feedbackList.length === 0}}">
+    <text class="empty-state-text">暂无反馈记录</text>
+  </view>
+
+  <!-- Feedback List -->
+  <view class="feedback-list" wx:if="{{!loading && feedbackList.length > 0}}">
+    <view class="feedback-card card" wx:for="{{feedbackList}}" wx:key="id">
+      <!-- Card Header - Tap to expand -->
+      <view class="feedback-header" bindtap="toggleExpand" data-id="{{item.id}}">
+        <view class="feedback-header-left">
+          <text class="type-badge {{item.typeClass}}">{{item.typeText}}</text>
+          <text class="feedback-content-preview" wx:if="{{expandedId !== item.id}}">{{item.content}}</text>
+        </view>
+        <view class="feedback-header-right">
+          <text class="status-badge {{item.statusClass}}">{{item.statusText}}</text>
+          <view class="expand-arrow {{expandedId === item.id ? 'expand-arrow-up' : ''}}"></view>
+        </view>
+      </view>
+
+      <!-- Summary info always visible -->
+      <view class="feedback-meta">
+        <text class="meta-text" wx:if="{{item.windowName}}">{{item.windowName}}</text>
+        <text class="meta-time">{{item.createTimeText}}</text>
+      </view>
+
+      <!-- Expanded Detail -->
+      <view class="feedback-detail" wx:if="{{expandedId === item.id}}">
+        <!-- Full Content -->
+        <view class="detail-section">
+          <text class="detail-label">反馈内容</text>
+          <text class="detail-content">{{item.content}}</text>
+        </view>
+
+        <!-- Dish info -->
+        <view class="detail-section" wx:if="{{item.dishName}}">
+          <text class="detail-label">关联菜品</text>
+          <text class="detail-content">{{item.dishName}}</text>
+        </view>
+
+        <!-- Images -->
+        <view class="detail-section" wx:if="{{item.imageList.length > 0}}">
+          <text class="detail-label">图片</text>
+          <view class="detail-images">
+            <image class="detail-image" wx:for="{{item.imageList}}" wx:for-item="img" wx:key="*this" src="{{img}}" mode="aspectFill" bindtap="previewImage" data-url="{{img}}" data-urls="{{item.imageList}}" />
+          </view>
+        </view>
+
+        <!-- Reply -->
+        <view class="detail-section" wx:if="{{item.reply}}">
+          <text class="detail-label">处理回复</text>
+          <view class="reply-box">
+            <text class="reply-handler" wx:if="{{item.handlerName}}">处理人：{{item.handlerName}}</text>
+            <text class="reply-content">{{item.reply}}</text>
+          </view>
+        </view>
+
+        <!-- Sample info -->
+        <view class="detail-section" wx:if="{{item.sampleCode}}">
+          <text class="detail-label">关联留样</text>
+          <view class="sample-info">
+            <text class="sample-code">留样编号：{{item.sampleCode}}</text>
+            <text class="sample-status" wx:if="{{item.sampleStatus}}">状态：{{item.sampleStatus}}</text>
+          </view>
+        </view>
+
+        <!-- Sample Evidence Detail -->
+        <view class="detail-section" wx:if="{{expandedId === item.id && item.sampleId}}">
+          <text class="detail-label">留样证据</text>
+          <view class="sample-evidence-loading" wx:if="{{loadingSample}}">
+            <text class="loading-text">加载留样信息...</text>
+          </view>
+          <view class="sample-evidence" wx:if="{{!loadingSample && sampleDetail}}">
+            <view class="sample-evidence-images">
+              <view class="sample-evidence-img-wrap" wx:if="{{sampleDetail.imageUrl}}">
+                <text class="sample-evidence-img-label">留样照片</text>
+                <image class="sample-evidence-img" src="{{sampleDetail.imageUrl}}" mode="aspectFill" bindtap="previewImage" data-url="{{sampleDetail.imageUrl}}" data-urls="{{[sampleDetail.imageUrl]}}" />
+              </view>
+              <view class="sample-evidence-img-wrap" wx:if="{{sampleDetail.qrCode}}">
+                <text class="sample-evidence-img-label">二维码</text>
+                <image class="sample-evidence-img" src="{{sampleDetail.qrCode}}" mode="aspectFit" />
+              </view>
+            </view>
+            <view class="sample-evidence-info">
+              <view class="sample-evidence-row" wx:if="{{sampleDetail.dishName}}">
+                <text class="sample-evidence-key">菜品名称</text>
+                <text class="sample-evidence-val">{{sampleDetail.dishName}}</text>
+              </view>
+              <view class="sample-evidence-row" wx:if="{{sampleDetail.sampleTimeText}}">
+                <text class="sample-evidence-key">留样时间</text>
+                <text class="sample-evidence-val">{{sampleDetail.sampleTimeText}}</text>
+              </view>
+              <view class="sample-evidence-row" wx:if="{{sampleDetail.weight}}">
+                <text class="sample-evidence-key">留样重量</text>
+                <text class="sample-evidence-val">{{sampleDetail.weight}} g</text>
+              </view>
+              <view class="sample-evidence-row" wx:if="{{sampleDetail.temperature}}">
+                <text class="sample-evidence-key">留样温度</text>
+                <text class="sample-evidence-val">{{sampleDetail.temperature}} °C</text>
+              </view>
+              <view class="sample-evidence-row">
+                <text class="sample-evidence-key">留样状态</text>
+                <text class="sample-evidence-val">{{sampleDetail.statusText}}</text>
+              </view>
+            </view>
+          </view>
+          <view class="sample-evidence-empty" wx:if="{{!loadingSample && !sampleDetail}}">
+            <text class="sample-evidence-empty-text">留样信息加载失败</text>
+          </view>
+        </view>
+
+        <!-- Timeline -->
+        <view class="detail-section">
+          <text class="detail-label">处理进度</text>
+          <view class="timeline">
+            <view class="timeline-item" wx:for="{{item.timeline}}" wx:for-item="step" wx:key="text">
+              <view class="timeline-dot {{step.done ? 'timeline-dot-done' : 'timeline-dot-pending'}}"></view>
+              <view class="timeline-line" wx:if="{{index < item.timeline.length - 1}}"></view>
+              <view class="timeline-content">
+                <text class="timeline-text">{{step.text}}</text>
+                <text class="timeline-time" wx:if="{{step.time}}">{{step.time}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

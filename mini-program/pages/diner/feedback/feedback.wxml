@@ -1,0 +1,77 @@
+<view class="container">
+  <view class="card">
+    <view class="form-group">
+      <text class="form-label form-label-required">反馈类型</text>
+      <picker mode="selector" range="{{typeList}}" value="{{typeIndex}}" bindchange="onTypeChange">
+        <view class="form-picker">
+          <text wx:if="{{typeIndex >= 0}}">{{typeList[typeIndex]}}</text>
+          <text wx:else class="form-picker-placeholder">请选择反馈类型</text>
+          <view class="form-picker-arrow"></view>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">成品批次号（可选）</text>
+      <input class="form-input" placeholder="输入成品批次号可关联追溯信息" value="{{finishedBatchNo}}" bindinput="onBatchNoInput" />
+      <text class="form-hint">成品批次号可在留样标签或追溯页面查看</text>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label form-label-required">选择窗口</text>
+      <picker mode="selector" range="{{windowList}}" range-key="name" value="{{windowIndex}}" bindchange="onWindowChange">
+        <view class="form-picker">
+          <text wx:if="{{windowIndex >= 0}}">{{windowList[windowIndex].name}}</text>
+          <text wx:else class="form-picker-placeholder">请选择窗口</text>
+          <view class="form-picker-arrow"></view>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-group" wx:if="{{dishList.length > 0}}">
+      <text class="form-label">关联菜品（可选）</text>
+      <picker mode="selector" range="{{dishList}}" range-key="name" value="{{dishIndex}}" bindchange="onDishChange">
+        <view class="form-picker">
+          <text wx:if="{{dishIndex >= 0}}">{{dishList[dishIndex].name}}</text>
+          <text wx:else class="form-picker-placeholder">请选择菜品</text>
+          <view class="form-picker-arrow"></view>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label form-label-required">反馈内容</text>
+      <textarea class="form-textarea feedback-textarea" placeholder="请详细描述您的反馈内容（至少10个字符）" maxlength="500" bindinput="onContentInput" value="{{content}}" />
+      <text class="char-count">{{content.length || 0}}/500</text>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">上传图片（最多3张）</text>
+      <view class="image-upload-area">
+        <view class="image-preview-list">
+          <view class="image-preview-item" wx:for="{{images}}" wx:key="*this">
+            <image class="preview-img" src="{{item}}" mode="aspectFill" bindtap="previewImage" data-url="{{item}}" />
+            <view class="image-remove-btn" bindtap="removeImage" data-index="{{index}}">x</view>
+          </view>
+          <view class="image-add-btn" wx:if="{{images.length < 3}}" bindtap="chooseImage">
+            <text class="image-add-icon">+</text>
+            <text class="image-add-text">添加图片</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">当前位置</text>
+      <view class="location_row" bindtap="getLocation">
+        <view class="location-icon">📍</view>
+        <text wx:if="{{location}}" class="location-text">已定位 ({{location.latitude}}, {{location.longitude}})</text>
+        <text wx:else class="location-text location-placeholder">点击获取当前位置</text>
+      </view>
+    </view>
+  </view>
+
+  <button class="btn btn-primary btn-block submit-btn {{submitting ? 'btn-disabled' : ''}}" bindtap="submitFeedback">
+    {{submitting ? '提交中...' : '提交反馈'}}
+  </button>
+</view>

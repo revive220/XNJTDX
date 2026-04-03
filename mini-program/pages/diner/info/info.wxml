@@ -1,0 +1,95 @@
+<view class="container" wx:if="{{!showDetail}}">
+  <view class="rating-section">
+    <view class="rating-section-header">
+      <text class="rating-section-title">食堂评分</text>
+      <view class="rating-action" bindtap="goRate">我要评分</view>
+    </view>
+    <view class="rating-loading" wx:if="{{loadingRatings}}">
+      <text class="rating-loading-text">加载中...</text>
+    </view>
+    <view class="rating-empty" wx:if="{{!loadingRatings && canteenRatings.length === 0}}">
+      <text class="rating-empty-text">暂无评分数据</text>
+    </view>
+    <view class="rating-list" wx:if="{{!loadingRatings && canteenRatings.length > 0}}">
+      <view class="rating-card" wx:for="{{canteenRatings}}" wx:key="canteenName">
+        <view class="rating-card-left">
+          <text class="rating-card-name">{{item.canteenName}}</text>
+          <text class="rating-card-stars">{{item.stars}}</text>
+          <text class="rating-card-my" wx:if="{{item.myScore > 0}}">我的评分：{{item.myScore}} 分</text>
+          <text class="rating-card-my rating-card-my-muted" wx:else>你还没有评分</text>
+          <text class="rating-card-my rating-card-my-muted" wx:if="{{item.myContent}}">我的评价：{{item.myContent}}</text>
+        </view>
+        <view class="rating-card-right">
+          <text class="rating-card-score">{{item.scoreText}}</text>
+          <text class="rating-card-count">{{item.ratingCount}} 人评分</text>
+          <view class="rating-card-btn" bindtap="goRate" data-canteen="{{item.canteenName}}">{{item.myScore > 0 ? '修改评分' : '去评分'}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-divider"></view>
+
+  <view class="publicity-entry" bindtap="goPublicity">
+    <view class="publicity-entry-left">
+      <text class="publicity-entry-icon">📋</text>
+      <view class="publicity-entry-info">
+        <text class="publicity-entry-title">食安公示</text>
+        <text class="publicity-entry-desc">营业资质、健康证、消毒记录等</text>
+      </view>
+    </view>
+    <text class="publicity-entry-arrow">›</text>
+  </view>
+
+  <view class="section-divider"></view>
+
+  <view class="search-bar">
+    <input class="search-input" placeholder="搜索文章" bindinput="onSearchInput" value="{{searchKey}}" confirm-type="search" bindconfirm="onSearch" />
+    <view class="search-btn" bindtap="onSearch">搜索</view>
+  </view>
+
+  <view class="article-tab-bar">
+    <view class="article-tab-item {{activeArticleTab === item.key ? 'article-tab-active' : ''}}" wx:for="{{articleTabs}}" wx:key="key" bindtap="onArticleTabChange" data-key="{{item.key}}">
+      <text>{{item.name}}</text>
+    </view>
+  </view>
+
+  <view class="loading-wrap" wx:if="{{loading}}">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <view class="empty-state" wx:if="{{!loading && articleList.length === 0}}">
+    <text class="empty-state-text">暂无相关文章</text>
+  </view>
+
+  <view class="article-list" wx:if="{{!loading && articleList.length > 0}}">
+    <view class="article-card" wx:for="{{articleList}}" wx:key="id" bindtap="viewArticle" data-id="{{item.id}}">
+      <view class="article-card-body">
+        <text class="article-title">{{item.title}}</text>
+        <text class="article-excerpt">{{item.excerpt}}</text>
+        <view class="article-footer">
+          <text class="article-date">{{item.dateText}}</text>
+          <text class="article-views" wx:if="{{item.viewCount !== undefined}}">{{item.viewCount}} 次阅读</text>
+        </view>
+      </view>
+      <image class="article-cover" wx:if="{{item.coverImage}}" src="{{item.coverImage}}" mode="aspectFill" />
+    </view>
+  </view>
+</view>
+
+<view class="detail-container" wx:if="{{showDetail && currentArticle}}">
+  <view class="detail-back" bindtap="closeDetail">
+    <view class="back-arrow"></view>
+    <text class="back-text">返回列表</text>
+  </view>
+
+  <view class="detail-card">
+    <text class="detail-title">{{currentArticle.title}}</text>
+    <view class="detail-meta">
+      <text class="detail-date">{{currentArticle.dateText}}</text>
+      <text class="detail-views" wx:if="{{currentArticle.viewCount !== undefined}}">{{currentArticle.viewCount}} 次阅读</text>
+    </view>
+    <view class="detail-divider"></view>
+    <rich-text class="detail-content" nodes="{{currentArticle.content}}"></rich-text>
+  </view>
+</view>

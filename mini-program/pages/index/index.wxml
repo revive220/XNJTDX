@@ -1,0 +1,104 @@
+<view class="container">
+  <view class="header-area">
+    <view class="header-info">
+      <view class="greeting-row">
+        <text class="greeting-text">{{greeting}}，{{userInfo.realName || userInfo.username || '用户'}}</text>
+      </view>
+      <view class="header-meta">
+        <text class="date-text">{{todayDate}}</text>
+        <view class="meal-tag">
+          <view class="meal-dot"></view>
+          <text class="meal-text">当前：{{mealTime}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="header-avatar" bindtap="onLogout">
+      <text class="avatar-text">{{userInfo.realName ? userInfo.realName[0] : 'U'}}</text>
+    </view>
+  </view>
+
+  <view class="expiring-banner" wx:if="{{showExpiringBanner && role === 'STAFF'}}" bindtap="tapExpiringBanner">
+    <view class="expiring-banner-content">
+      <text class="expiring-icon">!</text>
+      <text class="expiring-text">即将超时 {{expiringCount}} 条，超时待销毁 {{overdueCount}} 条，点击进入超时处理模块。</text>
+    </view>
+    <view class="expiring-close" catchtap="dismissExpiringBanner">
+      <text class="expiring-close-icon">x</text>
+    </view>
+  </view>
+
+  <view wx:if="{{role === 'STAFF'}}">
+    <view class="section-header">
+      <text class="section-title-text">功能菜单</text>
+      <text class="section-role-tag">员工</text>
+    </view>
+    <view class="menu-grid">
+      <view class="menu-card" wx:for="{{staffMenus}}" wx:key="id" bindtap="onMenuTap" data-url="{{item.url}}">
+        <view class="menu-icon-wrap" style="background-color: {{item.color}}20;">
+          <view class="menu-icon-inner" style="background-color: {{item.color}};">
+            <text class="menu-icon-letter">{{item.name[0]}}</text>
+          </view>
+        </view>
+        <text class="menu-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{role === 'DINER'}}">
+    <view class="section-header">
+      <text class="section-title-text">功能菜单</text>
+      <text class="section-role-tag">就餐者</text>
+    </view>
+    <view class="diner-cards">
+      <view class="diner-card" wx:for="{{dinerMenus}}" wx:key="id" bindtap="onMenuTap" data-url="{{item.url}}">
+        <view class="diner-card-icon" style="background-color: {{item.color}}15;">
+          <view class="diner-icon-circle" style="background-color: {{item.color}};">
+            <text class="diner-icon-letter">{{item.name[0]}}</text>
+          </view>
+        </view>
+        <view class="diner-card-info">
+          <text class="diner-card-name">{{item.name}}</text>
+          <text class="diner-card-desc" wx:if="{{item.id === 'scan'}}">扫描二维码/输入批次号查询追溯信息</text>
+          <text class="diner-card-desc" wx:if="{{item.id === 'feedback'}}">对食品安全问题进行投诉反馈</text>
+          <text class="diner-card-desc" wx:if="{{item.id === 'track'}}">查看投诉处理进度与结果</text>
+        </view>
+        <view class="diner-card-arrow">
+          <view class="arrow-icon"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-header mt-30">
+    <text class="section-title-text">最近动态</text>
+  </view>
+
+  <view class="recent-section">
+    <view class="loading-wrap" wx:if="{{loadingRecords}}">
+      <text class="loading-text">加载中...</text>
+    </view>
+
+    <view class="empty-block" wx:elif="{{recentRecords.length === 0}}">
+      <text class="empty-icon-text">~</text>
+      <text class="empty-tip">暂无留样记录</text>
+    </view>
+
+    <view wx:else>
+      <view class="record-item" wx:for="{{recentRecords}}" wx:key="id" bindtap="onRecordTap" data-id="{{item.id}}">
+        <view class="record-left">
+          <text class="record-name">{{item.dishName || item.foodName || item.name || '未知食品'}}</text>
+          <text class="record-time">{{item.sampleTimeStr || item.createTimeStr || ''}}</text>
+        </view>
+        <view class="record-right">
+          <view class="status-badge {{item.statusClass}}">
+            <text>{{item.statusText}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="logout-section">
+    <button class="logout-btn" bindtap="onLogout">退出登录</button>
+  </view>
+</view>

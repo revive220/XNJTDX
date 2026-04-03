@@ -1,0 +1,101 @@
+<view class="container">
+  <!-- Date Filter -->
+  <view class="filter-bar">
+    <view class="date-filter">
+      <picker mode="date" value="{{filterDate}}" bindchange="onDateChange">
+        <view class="date-picker-btn">
+          <text class="date-icon">📅</text>
+          <text class="date-text">{{filterDate || '选择日期'}}</text>
+        </view>
+      </picker>
+      <text class="clear-btn" wx:if="{{filterDate}}" bindtap="clearDate">清除</text>
+    </view>
+    <text class="record-count">共 {{sampleList.length}} 条记录</text>
+  </view>
+
+  <!-- List -->
+  <view class="list-section">
+    <view class="list-empty" wx:if="{{sampleList.length === 0 && !loading}}">
+      <text class="empty-icon">📋</text>
+      <text class="empty-text">暂无留样记录</text>
+    </view>
+
+    <view class="history-card" wx:for="{{sampleList}}" wx:key="id" bindtap="onCardTap" data-index="{{index}}">
+      <view class="card-left">
+        <view class="card-dish-name">{{item.dishName}}</view>
+        <view class="card-meta">
+          <text class="meta-date">{{item.dateShort}}</text>
+          <text class="meta-dot">|</text>
+          <text class="meta-weight">{{item.weight}}g</text>
+        </view>
+        <view class="card-sample-no">{{item.sampleNo}}</view>
+      </view>
+      <view class="card-right">
+        <text class="status-tag {{item.statusClass}}">{{item.statusText}}</text>
+        <text class="card-arrow">›</text>
+      </view>
+    </view>
+
+    <view class="loading-more" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+    <view class="no-more" wx:if="{{!hasMore && sampleList.length > 0 && !loading}}">
+      <text>没有更多数据了</text>
+    </view>
+  </view>
+
+  <!-- Detail Modal -->
+  <view class="modal-mask" wx:if="{{showDetail}}" bindtap="closeDetail">
+    <view class="modal-content" catchtap="preventBubble">
+      <view class="modal-header">
+        <text class="modal-title">留样详情</text>
+        <text class="modal-close" bindtap="closeDetail">×</text>
+      </view>
+      <scroll-view scroll-y class="modal-body" wx:if="{{detailItem}}">
+        <view class="detail-row">
+          <text class="detail-label">菜品名称</text>
+          <text class="detail-value">{{detailItem.dishName}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">留样编号</text>
+          <text class="detail-value">{{detailItem.sampleNo}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">窗口</text>
+          <text class="detail-value">{{detailItem.windowName}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">餐次</text>
+          <text class="detail-value">{{detailItem.mealTimeName}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">重量</text>
+          <text class="detail-value">{{detailItem.weight}}g</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">温度</text>
+          <text class="detail-value">{{detailItem.temperature}}°C</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">状态</text>
+          <text class="detail-value {{detailItem.statusClass}}">{{detailItem.statusText}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">留样时间</text>
+          <text class="detail-value">{{detailItem.dateText}}</text>
+        </view>
+        <view class="detail-row" wx:if="{{detailItem.remark}}">
+          <text class="detail-label">备注</text>
+          <text class="detail-value">{{detailItem.remark}}</text>
+        </view>
+        <view class="detail-row" wx:if="{{detailItem.imageUrl}}">
+          <text class="detail-label">照片</text>
+          <image class="detail-photo" src="{{detailItem.imageUrl}}" mode="aspectFill" bindtap="previewImage" data-url="{{detailItem.imageUrl}}"></image>
+        </view>
+        <view class="detail-qr" wx:if="{{detailItem.qrCode}}">
+          <image class="qr-image" src="{{detailItem.qrCode}}" mode="aspectFit"></image>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

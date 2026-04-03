@@ -1,0 +1,53 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/index/index",
+    "pages/staff/register/register",
+    "pages/staff/query/query",
+    "pages/staff/history/history",
+    "pages/staff/production/production",
+    "pages/staff/destroy/destroy",
+    "pages/staff/timeout/timeout",
+    "pages/diner/feedback/feedback",
+    "pages/diner/track/track",
+    "pages/diner/rate/rate",
+    "pages/diner/info/info",
+    "pages/diner/publicity/publicity",
+    "pages/diner/scan/scan"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#07c160",
+    "navigationBarTitleText": "校园食安追溯",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#999",
+    "selectedColor": "#07c160",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/home.png",
+        "selectedIconPath": "images/home-active.png"
+      },
+      {
+        "pagePath": "pages/diner/info/info",
+        "text": "食安公示",
+        "iconPath": "images/info.png",
+        "selectedIconPath": "images/info-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于留样登记时的LBS地理围栏校验和反馈定位"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation",
+    "chooseLocation"
+  ]
+}

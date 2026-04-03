@@ -1,0 +1,148 @@
+<view class="page">
+  <view class="loading-wrap" wx:if="{{loading}}">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <view wx:else>
+    <view class="section">
+      <view class="section-title">1. 基本信息区</view>
+
+      <view class="field">
+        <text class="label required">菜品选择</text>
+        <picker mode="selector" range="{{dishList}}" range-key="name" value="{{dishIndex}}" bindchange="onDishChange">
+          <view class="picker">
+            <text wx:if="{{dishIndex >= 0}}">{{dishList[dishIndex].name}}</text>
+            <text wx:else class="placeholder">请选择菜品</text>
+            <text class="arrow">▼</text>
+          </view>
+        </picker>
+      </view>
+
+      <view class="field">
+        <text class="label required">所属窗口</text>
+        <view class="readonly">{{selectedWindowName}}</view>
+      </view>
+
+      <view class="field">
+        <text class="label required">餐次</text>
+        <picker mode="selector" range="{{mealTimeList}}" range-key="name" value="{{mealTimeIndex}}" bindchange="onMealTimeChange">
+          <view class="picker">
+            <text wx:if="{{mealTimeIndex >= 0}}">{{mealTimeList[mealTimeIndex].name}}</text>
+            <text wx:else class="placeholder">请选择餐次</text>
+            <text class="arrow">▼</text>
+          </view>
+        </picker>
+      </view>
+
+      <view class="field">
+        <text class="label required">制作时间</text>
+        <view class="row">
+          <view class="readonly flex">{{productionTimeDisplay}}</view>
+          <button class="mini-btn" bindtap="refreshProductionTime">刷新</button>
+        </view>
+      </view>
+
+      <view class="field">
+        <text class="label required">制作人</text>
+        <view class="readonly">{{producerName || '-'}}</view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-head">
+        <text class="section-title">2. 原料选择区</text>
+        <button class="mini-btn add-btn" bindtap="addIngredientRow">+ 添加原料</button>
+      </view>
+
+      <view class="rule-tip">
+        <text>仅显示未过期且有库存的批次；库存不足会提示；已按当前菜品BOM自动带出原料行，请直接选择批次并填写用量。</text>
+      </view>
+
+      <view class="bom-tip" wx:if="{{defaultBom}}">
+        <text>当前默认BOM：{{defaultBom.bomName || defaultBom.bomNo}}</text>
+      </view>
+
+      <view class="ingredient-card" wx:for="{{ingredientRows}}" wx:key="key">
+        <view class="ingredient-title">原料{{index + 1}}</view>
+
+        <view class="field">
+          <text class="label required">原料批次</text>
+          <picker mode="selector" range="{{item.batchOptions}}" range-key="pickerLabel" value="{{item.batchIndex}}" data-index="{{index}}" bindchange="onBatchChange">
+            <view class="picker">
+              <text wx:if="{{item.batchIndex >= 0}}">{{item.batchOptions[item.batchIndex].pickerLabel}}</text>
+              <text wx:else class="placeholder">请选择原料批次</text>
+              <text class="arrow">▼</text>
+            </view>
+          </picker>
+        </view>
+
+        <view class="field">
+          <text class="label required">原料名称</text>
+          <view class="readonly">{{item.ingredientName || '-'}}</view>
+          <text class="hint" wx:if="{{item.bomQuantityText}}">{{item.bomQuantityText}}</text>
+        </view>
+
+        <view class="field">
+          <text class="label required">使用数量</text>
+          <view class="qty-inline">
+            <input class="input flex" type="digit" data-index="{{index}}" value="{{item.quantity}}" placeholder="请输入使用数量" bindinput="onIngredientQuantityInput" />
+            <picker mode="selector" range="{{ingredientUnitOptions}}" value="{{item.useUnitIndex}}" data-index="{{index}}" bindchange="onIngredientUnitChange">
+              <view class="picker unit-picker">
+                <text>{{item.useUnit || 'g'}}</text>
+                <text class="arrow">▼</text>
+              </view>
+            </picker>
+          </view>
+          <text class="hint" wx:if="{{item.availabilityText}}">{{item.availabilityText}}</text>
+          <text class="warn" wx:if="{{item.insufficient}}">{{item.warnText}}</text>
+        </view>
+
+        <button class="danger-btn" data-index="{{index}}" bindtap="removeIngredientRow">删除该原料</button>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">3. 成品信息区</view>
+
+      <view class="field">
+        <text class="label required">成品批次号</text>
+        <view class="batch-inline">
+          <view class="readonly flex">{{finishedBatchNo || '请先选择餐次后生成'}}</view>
+          <button class="mini-btn generate-btn" bindtap="refreshFinishedBatchNo">生成</button>
+        </view>
+        <text class="hint">规则：FB + 日期 + 餐次编码 + 序号，例如 FB20260402-LUNCH-001</text>
+      </view>
+
+      <view class="field">
+        <text class="label required">成品数量</text>
+        <view class="qty-inline">
+          <input class="input flex" type="digit" value="{{finishedQuantity}}" placeholder="请输入成品数量" bindinput="onFinishedQuantityInput" />
+          <view class="readonly unit-fixed">{{finishedUnit}}</view>
+        </view>
+      </view>
+
+      <view class="field">
+        <text class="label">制作图片（建议上传）</text>
+        <view class="image-list">
+          <view class="image-item" wx:for="{{imagePreviewUrls}}" wx:key="*this">
+            <image class="image" src="{{item}}" mode="aspectFill" data-url="{{item}}" bindtap="previewImage"></image>
+            <view class="remove" data-index="{{index}}" bindtap="removeImage">×</view>
+          </view>
+          <view class="add-image" wx:if="{{imageUrls.length < 3}}" bindtap="chooseImages">
+            <text class="add-plus">+</text>
+            <text class="add-text">上传</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="field">
+        <text class="label">备注</text>
+        <textarea class="textarea" value="{{note}}" maxlength="200" placeholder="可填写制作备注（选填）" bindinput="onNoteInput"></textarea>
+      </view>
+    </view>
+
+    <button class="submit {{submitting ? 'disabled' : ''}}" bindtap="submitForm" disabled="{{submitting}}" loading="{{submitting}}">
+      {{submitting ? '提交中...' : '提交制作登记'}}
+    </button>
+  </view>
+</view>
